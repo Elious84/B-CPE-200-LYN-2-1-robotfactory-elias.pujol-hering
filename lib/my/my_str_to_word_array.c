@@ -13,7 +13,7 @@
 
 int charact(char letter)
 {
-    if (letter == '@') {
+    if (letter == '\n') {
         return 1;
     } else {
         return 0;

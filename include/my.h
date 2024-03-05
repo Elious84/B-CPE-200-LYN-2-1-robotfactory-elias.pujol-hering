@@ -22,6 +22,12 @@
     #define _GNU_SOURCE
     #define _POSIX_X_SOURCE 199309L
 
+typedef struct arg {
+    int fd;
+    int size;
+    char *buff;
+} arg_t;
+
 int mini_printf(const char *format, ...);
 int my_strcmp_am(char *s1, char *s2);
 void print_arg(char **arg);
