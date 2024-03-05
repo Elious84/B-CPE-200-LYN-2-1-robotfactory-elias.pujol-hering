@@ -18,6 +18,7 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/my_put_nbr.c \
 		lib/my/my_strcat.c \
 		lib/my/print_arg.c \
+		lib/my/my_strstr.c \
 		lib/my/mini_printf.c \
 		lib/my/my_atoi.c
 

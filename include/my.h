@@ -28,6 +28,7 @@ typedef struct arg {
     char *buff;
 } arg_t;
 
+char *my_strstr(char const *to_find);
 int mini_printf(const char *format, ...);
 int my_strcmp_am(char *s1, char *s2);
 void print_arg(char **arg);
