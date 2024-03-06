@@ -46,12 +46,14 @@ void asm_start(int ac, char **av, arg_t *arg, header_t *header_s)
     asm_start2(tab, av, arg, header_s);
 }
 
-int error(int ac, char **av)
+int main(int ac, char **av)
 {
-    if (ac < 2) {
+    header_t *header_s = malloc(sizeof(header_t));
+    arg_t *arg = malloc(sizeof(arg_t));
+
+    if (ac < 2)
         return 84;
-    }
-    if (my_strcmp(av[1], "-h") == 0) {
+    if (my_strcmp(av[1], "-h") == 0 && ac < 3) {
         mini_printf("USAGE\n");
         mini_printf("./asm file_name[.s]\n");
         mini_printf("DESCRIPTION\n");
@@ -61,18 +63,6 @@ int error(int ac, char **av)
         mini_printf("the Virtual Machine.\n");
         return 0;
     }
-    return 0;
-}
-
-int main(int ac, char **av)
-{
-    header_t *header_s = malloc(sizeof(header_t));
-    arg_t *arg = malloc(sizeof(arg_t));
-
-    if (ac < 2) {
-        return error(ac, av);
-    } else {
-        asm_start(ac, av, arg, header_s);
-    }
+    asm_start(ac, av, arg, header_s);
     return 0;
 }
