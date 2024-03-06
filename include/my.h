@@ -26,9 +26,13 @@ typedef struct arg {
     int fd;
     int size;
     char *buff;
+    FILE *compiled;
 } arg_t;
 
+int magic(int nb);
+char **my_str_to_word(char const *str);
 char *my_strstr(char const *to_find);
+char *my_strncpy(char *dest, const char *src, int n);
 int mini_printf(const char *format, ...);
 int my_strcmp_am(char *s1, char *s2);
 void print_arg(char **arg);

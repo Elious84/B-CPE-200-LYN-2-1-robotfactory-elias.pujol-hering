@@ -6,29 +6,44 @@
 */
 
 #include "include/my.h"
+#include "op.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-void asm_start(int ac, char **av, arg_t *arg)
+void asm_start2(char **tab, char **av, arg_t *arg, header_t *header_s)
 {
-    char **tab;
-    char *str_name;
-    char *str_comment;
+    char **path;
+    char *fichier;
+
+    my_strncpy(header_s->prog_name, my_strstr(tab[0]), PROG_NAME_LENGTH);
+    my_strncpy(header_s->comment, my_strstr(tab[1]), COMMENT_LENGTH);
+    header_s->prog_size = 0;
+    path = my_str_to_word(av[1]);
+    fichier = path[0];
+    strcat(fichier, ".cor");
+    arg->compiled = fopen(fichier, "w+");
+    fwrite(header_s, sizeof(header_t), 1, arg->compiled);
+}
+
+void asm_start(int ac, char **av, arg_t *arg, header_t *header_s)
+{
     struct stat status;
+    int nb_magic;
+    char **tab;
 
     stat(av[1], &status);
     arg->size = status.st_size;
     arg->fd = open(av[1], O_RDONLY);
     arg->buff = malloc(sizeof(char) * arg->size);
-    str_name = malloc(sizeof(char) * arg->size);
-    str_comment = malloc(sizeof(char) * arg->size);
     read(arg->fd, arg->buff, arg->size);
     tab = my_str_to_word_array(arg->buff);
     for (int i = 0; tab[i] != NULL; i++) {
         my_strclean(tab[i]);
     }
-    str_name = my_strstr(tab[0]);
-    str_comment = my_strstr(tab[1]);
+    nb_magic = magic(COREWAR_EXEC_MAGIC);
+    header_s->magic = nb_magic;
+    asm_start2(tab, av, arg, header_s);
 }
 
 int error(int ac, char **av)
@@ -51,12 +66,13 @@ int error(int ac, char **av)
 
 int main(int ac, char **av)
 {
+    header_t *header_s = malloc(sizeof(header_t));
     arg_t *arg = malloc(sizeof(arg_t));
 
     if (ac < 2) {
         return error(ac, av);
     } else {
-        asm_start(ac, av, arg);
+        asm_start(ac, av, arg, header_s);
     }
     return 0;
 }

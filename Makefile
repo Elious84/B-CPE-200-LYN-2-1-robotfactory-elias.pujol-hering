@@ -15,11 +15,14 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/my_strclean.c \
 		lib/my/my_str_to_word_array.c \
 		lib/my/my_strcmp_am.c \
+		lib/my/magic.c \
 		lib/my/my_put_nbr.c \
 		lib/my/my_strcat.c \
 		lib/my/print_arg.c \
+		lib/my/my_str_to_word.c \
 		lib/my/my_strstr.c \
 		lib/my/mini_printf.c \
+		lib/my/my_strncpy.c \
 		lib/my/my_atoi.c
 
 SRC_MYLS	=	main.c
