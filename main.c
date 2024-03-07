@@ -25,7 +25,6 @@ void asm_start2(char **tab, char **av, arg_t *arg, header_t *header_s)
     fichier = path[0];
     my_strcat(fichier, ".cor");
     new_tab = my_find_arg(arg);
-    print_arg(new_tab);
     arg->compiled = fopen(fichier, "w+");
     fwrite(header_s, sizeof(header_t), 1, arg->compiled);
 }
@@ -56,6 +55,9 @@ int main(int ac, char **av)
     header_t *header_s = malloc(sizeof(header_t));
     arg_t *arg = malloc(sizeof(arg_t));
 
+    if (verify_arg(av[1]) == 84) {
+        return 84;
+    }
     if (ac < 2)
         return 84;
     if (my_strcmp(av[1], "-h") == 0 && ac < 3) {

@@ -26,7 +26,9 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/my_strstr.c \
 		lib/my/mini_printf.c \
 		lib/my/my_strncpy.c \
-		lib/my/my_atoi.c
+		lib/my/my_atoi.c \
+		lib/my/cop_tab.c \
+		lib/my/verify_arg.c
 
 SRC_MYLS	=	main.c \
 				op.c

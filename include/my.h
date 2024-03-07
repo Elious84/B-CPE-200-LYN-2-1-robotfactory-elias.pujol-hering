@@ -54,5 +54,7 @@ void nbrstr(int nombre, char *chaine);
 int my_putstr(char const *str);
 void my_strclean(char *src);
 int my_getnbr(char const *str);
+void copy_tab(char **tab1, char **tab2);
+int verify_arg(char *filename);
 
 #endif /* !MY_H_ */
