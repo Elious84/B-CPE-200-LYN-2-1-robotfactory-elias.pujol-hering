@@ -11,8 +11,9 @@ void copy_tab(char **tab1, char **tab2)
 {
     int i = 0;
 
-    for (i = 0; tab1[i] != NULL; i++) {
-        tab2[i] = strdup(tab1[i]);
+    while (tab1[i] != NULL) {
+        strcpy(tab2[i], tab1[i]);
+        i++;
     }
     tab2[i] = NULL;
 }
