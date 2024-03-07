@@ -26,11 +26,11 @@ void condition4(char const *str, char **words, int size)
     int x = 0;
     int y = 0;
 
-    words[y] = malloc(sizeof(char) * (strlen(str) + 1));
+    words[y] = malloc(sizeof(char) * (my_strlen(str) + 1));
     while (str[i] != '\0') {
         if (charact4(str[i]) == 1) {
             y++;
-            words[y] = malloc(sizeof(char) * (strlen(str) + 1));
+            words[y] = malloc(sizeof(char) * (my_strlen(str) + 1));
             i++;
             x = 0;
         }
