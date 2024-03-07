@@ -28,8 +28,8 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/my_strncpy.c \
 		lib/my/my_atoi.c
 
-SRC_MYLS	=	main.c
-
+SRC_MYLS	=	main.c \
+				op.c
 INC_DIR = ./include
 CFLAGS = -Wall -I${INC_DIR}
 OBJ_LIB = ${SRC_LIB:.c=.o}
