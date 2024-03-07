@@ -16,6 +16,7 @@ void asm_start2(char **tab, char **av, arg_t *arg, header_t *header_s)
     char **path;
     char *fichier;
     char **new_tab;
+    op_t *op_tab;
 
     my_strncpy(header_s->prog_name, my_strstr(tab[0]), PROG_NAME_LENGTH);
     my_strncpy(header_s->comment, my_strstr(tab[1]), COMMENT_LENGTH);
