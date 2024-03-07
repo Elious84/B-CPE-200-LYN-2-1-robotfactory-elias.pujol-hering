@@ -54,7 +54,11 @@ void nbrstr(int nombre, char *chaine);
 int my_putstr(char const *str);
 void my_strclean(char *src);
 int my_getnbr(char const *str);
-void copy_tab(char **tab1, char **tab2);
+char **copy_tab(char **tab1, char **tab2);
 int verify_arg(char *filename);
+int charact5(char letter);
+void condition5(char const *str, char **words, int size);
+char **my_str_to_word_argv2(char const *str, int size);
+char **my_find_argv2(arg_t *arg);
 
 #endif /* !MY_H_ */

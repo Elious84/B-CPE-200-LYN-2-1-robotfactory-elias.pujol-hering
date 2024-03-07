@@ -7,13 +7,22 @@
 
 #include "../../include/my.h"
 
-void copy_tab(char **tab1, char **tab2)
+char **copy_tab(char **tab1, char **tab2)
 {
     int i = 0;
+    int taille = 0;
 
+    while (tab1[taille] != NULL) {
+        taille++;
+    }
+    tab2 = malloc((taille + 1) * sizeof(char *));
+    for (int i = 0; i < taille; i++) {
+        tab2[i] = malloc((strlen(tab1[i]) + 1) * sizeof(char));
+    }
     while (tab1[i] != NULL) {
-        strcpy(tab2[i], tab1[i]);
+        my_strcpy(tab2[i], tab1[i]);
         i++;
     }
     tab2[i] = NULL;
+    return tab2;
 }
