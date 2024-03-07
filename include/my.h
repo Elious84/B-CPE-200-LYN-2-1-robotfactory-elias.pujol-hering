@@ -23,12 +23,17 @@
     #define _POSIX_X_SOURCE 199309L
 
 typedef struct arg {
+    int nbr_guillemet;
     int fd;
     int size;
     char *buff;
     FILE *compiled;
+    char *str;
 } arg_t;
 
+char **my_find_arg(arg_t *arg);
+char **my_str_to_word_arg(char const *str, int size);
+char **my_del_space_tab(arg_t *arg, char **tab);
 int magic(int nb);
 char **my_str_to_word(char const *str);
 char *my_strstr(char const *to_find);

@@ -15,13 +15,16 @@ void asm_start2(char **tab, char **av, arg_t *arg, header_t *header_s)
 {
     char **path;
     char *fichier;
+    char **new_tab;
 
     my_strncpy(header_s->prog_name, my_strstr(tab[0]), PROG_NAME_LENGTH);
     my_strncpy(header_s->comment, my_strstr(tab[1]), COMMENT_LENGTH);
     header_s->prog_size = 0;
     path = my_str_to_word(av[1]);
     fichier = path[0];
-    strcat(fichier, ".cor");
+    my_strcat(fichier, ".cor");
+    new_tab = my_find_arg(arg);
+    print_arg(new_tab);
     arg->compiled = fopen(fichier, "w+");
     fwrite(header_s, sizeof(header_t), 1, arg->compiled);
 }
@@ -37,6 +40,7 @@ void asm_start(int ac, char **av, arg_t *arg, header_t *header_s)
     arg->fd = open(av[1], O_RDONLY);
     arg->buff = malloc(sizeof(char) * arg->size);
     read(arg->fd, arg->buff, arg->size);
+    arg->str = arg->buff;
     tab = my_str_to_word_array(arg->buff);
     for (int i = 0; tab[i] != NULL; i++) {
         my_strclean(tab[i]);

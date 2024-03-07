@@ -11,6 +11,9 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/my_strcmp.c \
 		lib/my/my_putchar.c \
 		lib/my/my_putstr.c \
+		lib/my/my_str_to_word_arg.c \
+		lib/my/my_del_space_tab.c \
+		lib/my/my_find_arg.c \
 		lib/my/nbrstr.c \
 		lib/my/my_strclean.c \
 		lib/my/my_str_to_word_array.c \
