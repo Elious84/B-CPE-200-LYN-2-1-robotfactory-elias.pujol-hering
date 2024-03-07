@@ -25,6 +25,7 @@ void asm_start2(char **tab, char **av, arg_t *arg, header_t *header_s)
     fichier = path[0];
     my_strcat(fichier, ".cor");
     new_tab = my_find_arg(arg);
+    print_arg(new_tab);
     arg->compiled = fopen(fichier, "w+");
     fwrite(header_s, sizeof(header_t), 1, arg->compiled);
 }

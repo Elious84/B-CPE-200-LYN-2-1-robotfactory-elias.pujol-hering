@@ -13,7 +13,7 @@
 
 int charact4(char letter)
 {
-    if (letter == ' ' || letter == '\n') {
+    if (letter == '\n') {
         return 1;
     } else {
         return 0;
