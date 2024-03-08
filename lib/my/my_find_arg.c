@@ -1,4 +1,3 @@
-
 /*
 ** EPITECH PROJECT, 2024
 ** B-CPE-200-LYN-2-1-robotfactory-elias.pujol-hering
