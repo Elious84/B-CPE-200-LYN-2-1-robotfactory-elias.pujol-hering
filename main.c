@@ -28,6 +28,7 @@ void asm_start2(char **tab, char **av, arg_t *arg, header_t *header_s)
     new_tab2 = copy_tab(new_tab, new_tab2);
     new_tab2 = my_find_argv2(arg);
     arg->compiled = fopen(fichier, "w+");
+    print_arg(new_tab2);
     fwrite(header_s, sizeof(header_t), 1, arg->compiled);
 }
 

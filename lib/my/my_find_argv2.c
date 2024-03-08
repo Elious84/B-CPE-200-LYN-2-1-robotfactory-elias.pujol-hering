@@ -36,9 +36,12 @@ char **my_find_argv2(arg_t *arg)
         }
         size += 1;
     }
-    size += 2;
+    size -= 10;
     my_strclean(arg->str);
-    tab_arg = my_str_to_word_arg(arg->str, size);
+    tab_arg = my_str_to_word_argv2(arg->str, size);
     finish_tab = my_del_space_tab(arg, tab_arg);
+    for (int i = 0; finish_tab[i] != NULL; i++) {
+        my_strclean(finish_tab[i]);
+    }
     return my_find_arg3(finish_tab);
 }
