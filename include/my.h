@@ -16,6 +16,8 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <fcntl.h>
+#include <stdbool.h>
+
 
 #ifndef MY_H_
     #define MY_H_
@@ -60,5 +62,10 @@ int charact5(char letter);
 void condition5(char const *str, char **words, int size);
 char **my_str_to_word_argv2(char const *str, int size);
 char **my_find_argv2(arg_t *arg);
+int check_args_with_op_tab(char **new_tab);
+char *my_putstr_err(char *str);
+bool my_isspace(int c);
+const char *my_strchr1(const char *str, char c);
+char *my_strchr(char *str, char c);
 
 #endif /* !MY_H_ */

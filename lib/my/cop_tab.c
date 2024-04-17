@@ -10,13 +10,13 @@
 char **copy_tab(char **tab1, char **tab2)
 {
     int i = 0;
-    int taille = 0;
+    int size = 0;
 
-    while (tab1[taille] != NULL) {
-        taille++;
+    while (tab1[size] != NULL) {
+        size++;
     }
-    tab2 = malloc((taille + 1) * sizeof(char *));
-    for (int i = 0; i < taille; i++) {
+    tab2 = malloc((size + 1) * sizeof(char *));
+    for (int i = 0; i < size; i++) {
         tab2[i] = malloc((strlen(tab1[i]) + 1) * sizeof(char));
     }
     while (tab1[i] != NULL) {

@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-void asm_start2(char **tab, char **av, arg_t *arg, header_t *header_s)
+int asm_start2(char **tab, char **av, arg_t *arg, header_t *header_s)
 {
     char **path = NULL;
     char *fichier = NULL;
@@ -27,12 +27,15 @@ void asm_start2(char **tab, char **av, arg_t *arg, header_t *header_s)
     new_tab = my_find_arg(arg);
     new_tab2 = copy_tab(new_tab, new_tab2);
     new_tab2 = my_find_argv2(arg);
-    arg->compiled = fopen(fichier, "w+");
     print_arg(new_tab2);
+    if (check_args_with_op_tab(new_tab2) != 0)
+        return 84;
+    arg->compiled = fopen(fichier, "w+");
     fwrite(header_s, sizeof(header_t), 1, arg->compiled);
+    return 0;
 }
 
-void asm_start(int ac, char **av, arg_t *arg, header_t *header_s)
+int asm_start(int ac, char **av, arg_t *arg, header_t *header_s)
 {
     struct stat status;
     int nb_magic;
@@ -50,7 +53,10 @@ void asm_start(int ac, char **av, arg_t *arg, header_t *header_s)
     }
     nb_magic = magic(COREWAR_EXEC_MAGIC);
     header_s->magic = nb_magic;
-    asm_start2(tab, av, arg, header_s);
+    if (asm_start2(tab, av, arg, header_s) == 84) {
+        return 84;
+    }
+    return 0;
 }
 
 int main(int ac, char **av)
@@ -58,9 +64,6 @@ int main(int ac, char **av)
     header_t *header_s = malloc(sizeof(header_t));
     arg_t *arg = malloc(sizeof(arg_t));
 
-    if (verify_arg(av[1]) != 0) {
-        return 84;
-    }
     if (ac < 2)
         return 84;
     if (my_strcmp(av[1], "-h") == 0 && ac < 3) {
@@ -73,6 +76,9 @@ int main(int ac, char **av)
         mini_printf("the Virtual Machine.\n");
         return 0;
     }
-    asm_start(ac, av, arg, header_s);
+    if (verify_arg(av[1]) != 0)
+        return 84;
+    if ((asm_start(ac, av, arg, header_s)) == 84)
+        return 84;
     return 0;
 }
