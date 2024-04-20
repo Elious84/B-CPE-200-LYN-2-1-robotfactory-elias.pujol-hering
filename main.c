@@ -48,14 +48,14 @@ int asm_start(int ac, char **av, arg_t *arg, header_t *header_s)
     read(arg->fd, arg->buff, arg->size);
     arg->str = arg->buff;
     tab = my_str_to_word_array(arg->buff);
-    for (int i = 0; tab[i] != NULL; i++) {
+    for (int i = 0; tab[i] != NULL; i++)
         my_strclean(tab[i]);
-    }
+    check_name_and_comment(tab);
     nb_magic = magic(COREWAR_EXEC_MAGIC);
     header_s->magic = nb_magic;
-    if (asm_start2(tab, av, arg, header_s) == 84) {
+    if (asm_start2(tab, av, arg, header_s) == 84 ||
+    check_name_and_comment(tab) != 0)
         return 84;
-    }
     return 0;
 }
 

@@ -94,8 +94,7 @@ int check_args_with_op_tab(char **new_tab)
     int result = 0;
     char *line = NULL;
 
-    for (int i = 0; new_tab[i] != NULL; i++)
-    {
+    for (int i = 0; new_tab[i] != NULL; i++) {
         line = my_strdup(new_tab[i]);
         if (line == NULL) {
             my_putstr_err("line null\n");

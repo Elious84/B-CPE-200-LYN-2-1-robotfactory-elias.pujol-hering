@@ -29,5 +29,5 @@ const char *my_strchr1(const char *str, char c)
     if (c == '\0') {
         return str;
     }
-    return NULL;  
+    return NULL;
 }

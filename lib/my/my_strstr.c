@@ -30,3 +30,25 @@ char *my_strstr(char const *to_find)
     str[pos] = '\0';
     return str;
 }
+
+int check(char *str, char *to_find)
+{
+    for (int u = 0; to_find[u] != '\0'; u++) {
+        if (str[u] != to_find[u]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+char *my_strstr_w(char *str, char const *to_find)
+{
+    if (*to_find == '\0')
+        return str;
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] == to_find[0] && check(&str[i], (char *)to_find)) {
+            return &str[i];
+        }
+    }
+    return NULL;
+}

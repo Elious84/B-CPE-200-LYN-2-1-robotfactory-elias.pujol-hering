@@ -31,6 +31,7 @@ typedef struct arg {
     char *buff;
     FILE *compiled;
     char *str;
+    int check;
 } arg_t;
 
 char **my_find_arg(arg_t *arg);
@@ -67,5 +68,7 @@ char *my_putstr_err(char *str);
 bool my_isspace(int c);
 const char *my_strchr1(const char *str, char c);
 char *my_strchr(char *str, char c);
+char *my_strstr_w(char *str, char const *to_find);
+int check_name_and_comment(char **tab);
 
 #endif /* !MY_H_ */

@@ -33,7 +33,8 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/my_find_argv2.c \
 		lib/my/good_nb_arg.c \
 		lib/my/my_putstr_err.c \
-		lib/my/my_strchr.c
+		lib/my/my_strchr.c \
+		lib/my/check_comment.c
 
 SRC_MYLS	=	main.c \
 				op.c
